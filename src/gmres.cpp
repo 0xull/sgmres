@@ -10,7 +10,7 @@ namespace sgmres {
 
 namespace {
 
-// Rotation in the (i, i + 1) plane that zeroes the lower of two entries.
+// rotation in the (i, i + 1) plane that zeroes the lower of two entries.
 struct Givens {
   double c = 1.0;
   double s = 0.0;
@@ -59,7 +59,7 @@ SolveResult gmres(const SparseMatrix& a, const Vector& f, const Vector& x0,
     g.setZero();
     g(0) = r_norm;
 
-    // Each new column of H is rotated into upper triangular form as it arrives. After step j
+    // each new column of H is rotated into upper triangular form as it arrives. after step j
     // the least-squares residual is |g(j + 1)|, so convergence is known without forming x.
     Index steps = 0;
     for (Index j = 0; j < m; ++j) {
@@ -79,7 +79,7 @@ SolveResult gmres(const SparseMatrix& a, const Vector& f, const Vector& x0,
         h.topLeftCorner(steps, steps).triangularView<Eigen::Upper>().solve(g.head(steps));
     result.x.noalias() += q.leftCols(steps) * y;
 
-    // The estimate drifts from the true residual in floating point, so restart from the truth.
+    // the estimate drifts from the true residual in floating point, so restart from the truth.
     r = f - a * result.x;
     r_norm = r.norm();
     ++result.cycles;

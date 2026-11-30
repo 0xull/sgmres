@@ -11,7 +11,7 @@ bool arnoldi_step(const SparseMatrix& a, Matrix& q, Matrix& h, Index j) {
   const double scale = w.norm();
   const auto basis = q.leftCols(j + 1);
 
-  // Classical Gram-Schmidt, run twice. One pass loses orthogonality once w is close to the
+  // classical Gram-Schmidt, run twice. one pass loses orthogonality once w is close to the
   // span of the basis, a second pass restores it for the price of one more sweep.
   Vector coeffs = basis.transpose() * w;
   w.noalias() -= basis * coeffs;
@@ -21,7 +21,7 @@ bool arnoldi_step(const SparseMatrix& a, Matrix& q, Matrix& h, Index j) {
 
   h.col(j).head(j + 1) = coeffs;
 
-  // Anything below a few ulps of the original vector is rounding noise, not a new direction.
+  // anything below a few ulps of the original vector is rounding noise, not a new direction.
   const double norm = w.norm();
   if (norm <= 10 * std::numeric_limits<double>::epsilon() * scale) {
     h(j + 1, j) = 0.0;

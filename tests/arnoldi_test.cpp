@@ -7,7 +7,7 @@
 #include "sgmres/types.hpp"
 
 namespace {
-    // The first two Arnoldi steps of the 8 x 8 example from the talk.
+    // the first two Arnoldi steps of the 8 x 8 example from the talk.
     void hand_example() {
         const sgmres::SparseMatrix a = sgmres::tridiagonal(8, -1.0, 3.0, 1.0);
         sgmres::Matrix q = sgmres::Matrix::Zero(8, 3);

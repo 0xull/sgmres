@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cmath>
 #include <cstdio>
 
 namespace sgmres::test {

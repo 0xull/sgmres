@@ -18,7 +18,7 @@ SparseMatrix from_triplets(Index n, const std::vector<Triplet>& entries) {
   return a;
 }
 
-// Shared by both grid operators. east is the coupling to (i, j + 1), every other neighbour
+// shared by both grid operators. east is the coupling to (i, j + 1), every other neighbour
 // gets -1.
 SparseMatrix five_point(Index m, double diag, double east) {
   const Index n = m * m;

@@ -7,7 +7,7 @@
 
 namespace {
 
-// One cycle of two steps on the 8 x 8 example from the talk. The exact answer there is
+// one cycle of two steps on the 8 x 8 example from the talk. the exact answer there is
 // x = 12/37 + (-0.1, 0, ..., 0, 0.1) with residual sqrt(22.2) / 37 = 0.12734.
 void hand_example() {
   const sgmres::SparseMatrix a = sgmres::tridiagonal(8, -1.0, 3.0, 1.0);
@@ -26,7 +26,7 @@ void hand_example() {
   const double residual = std::sqrt(22.2) / 37.0;
   CHECK_NEAR(result.relative_residual * f.norm(), residual, 1e-14);
 
-  // Each rotation scales the residual by its sine, so the history is a running product.
+  // each rotation scales the residual by its sine, so the history is a running product.
   const double s0 = 0.5 / std::sqrt(9.25);
   const double s1 = (std::sqrt(3.0) / 2.0) / std::sqrt(10.0);
   CHECK(result.history.size() == 2);
@@ -34,7 +34,7 @@ void hand_example() {
   CHECK_NEAR(result.history[1], s0 * s1, 1e-14);
 }
 
-// With as many steps as unknowns the Krylov space is the whole space, so GMRES is exact.
+// with as many steps as unknowns the Krylov space is the whole space, so GMRES is exact.
 void full_space() {
   const sgmres::SparseMatrix a = sgmres::tridiagonal(8, -1.0, 3.0, 1.0);
   const sgmres::Vector f = sgmres::Vector::Ones(8);

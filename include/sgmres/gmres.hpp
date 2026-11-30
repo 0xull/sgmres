@@ -11,7 +11,7 @@ struct GmresOptions {
   double tol = 1e-8;  // stop once ||f - Ax|| <= tol * ||f||
 };
 
-// Restarted GMRES with full Arnoldi. This is the baseline sGMRES gets measured against.
+// restarted GMRES with full Arnoldi. this is the baseline sGMRES gets measured against.
 SolveResult gmres(const SparseMatrix& a, const Vector& f, const Vector& x0,
                   const GmresOptions& options = {});
 

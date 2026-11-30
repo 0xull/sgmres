@@ -11,7 +11,7 @@ bool is_symmetric(const sgmres::SparseMatrix& a) {
   return (a - at).norm() == 0.0;
 }
 
-// Numbers from the 8 x 8 example worked by hand in the talk.
+// numbers from the 8 x 8 example worked by hand in the talk.
 void hand_example() {
   const sgmres::SparseMatrix a = sgmres::tridiagonal(8, -1.0, 3.0, 1.0);
   const sgmres::Vector b1 = sgmres::Vector::Ones(8) / std::sqrt(8.0);
