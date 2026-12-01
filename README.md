@@ -43,6 +43,13 @@ problems `size` is the grid side, so `300` gives n = 90,000.
 `solve <problem> <size> [options]` runs restarted GMRES with a random right-hand side and reports
 iterations, the final relative residual and the time. Run it with no argument to see the options.
 
+```sh
+./build/basis convdiff 200
+```
+
+`basis <problem> <size> [--k k]` prints the condition number of three bases of the same Krylov
+space (raw powers of A, truncated Arnoldi and full Arnoldi) for d = 10, 20, 30 and 40.
+
 ## Layout
 
 ```

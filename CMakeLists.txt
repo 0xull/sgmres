@@ -32,6 +32,7 @@ add_library(sgmres
   src/arnoldi.cpp
   src/gmres.cpp
   src/krylov_basis.cpp
+  src/linalg.cpp
   src/problems.cpp
 )
 target_include_directories(sgmres PUBLIC include)
@@ -42,6 +43,9 @@ target_link_libraries(inspect PRIVATE sgmres sgmres_options)
 
 add_executable(solve apps/solve.cpp)
 target_link_libraries(solve PRIVATE sgmres sgmres_options)
+
+add_executable(basis apps/basis.cpp)
+target_link_libraries(basis PRIVATE sgmres sgmres_options)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -55,4 +59,5 @@ if(BUILD_TESTING)
   sgmres_test(arnoldi)
   sgmres_test(gmres)
   sgmres_test(krylov_basis)
+  sgmres_test(linalg)
 endif()
