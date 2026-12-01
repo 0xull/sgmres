@@ -34,6 +34,7 @@ add_library(sgmres
   src/krylov_basis.cpp
   src/linalg.cpp
   src/problems.cpp
+  src/sketch.cpp
 )
 target_include_directories(sgmres PUBLIC include)
 target_link_libraries(sgmres PUBLIC Eigen3::Eigen PRIVATE sgmres_options)
@@ -60,4 +61,5 @@ if(BUILD_TESTING)
   sgmres_test(gmres)
   sgmres_test(krylov_basis)
   sgmres_test(linalg)
+  sgmres_test(sketch)
 endif()
