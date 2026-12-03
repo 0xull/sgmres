@@ -18,8 +18,8 @@ KrylovBasis truncated_arnoldi(const SparseMatrix& a, const Vector& r, Index d, I
     Vector w = basis.ab.col(j - 1);
     const double scale = w.norm();
 
-    // The last k columns are orthonormal among themselves, so one Gram-Schmidt sweep removes them.
-    // It runs twice for the same reason as in arnoldi_step.
+    // the last k columns are orthonormal among themselves, so one Gram-Schmidt sweep removes them.
+    // it runs twice for the same reason as in arnoldi_step.
     const Index first = std::max<Index>(0, j - k);
     const auto window = basis.b.middleCols(first, j - first);
     Vector coeffs = window.transpose() * w;
