@@ -34,6 +34,7 @@ add_library(sgmres
   src/krylov_basis.cpp
   src/linalg.cpp
   src/problems.cpp
+  src/sgmres.cpp
   src/sketch.cpp
   src/sketched_lstsq.cpp
 )
@@ -62,6 +63,7 @@ if(BUILD_TESTING)
   sgmres_test(gmres)
   sgmres_test(krylov_basis)
   sgmres_test(linalg)
+  sgmres_test(sgmres)
   sgmres_test(sketch)
   sgmres_test(sketched_lstsq)
 endif()
