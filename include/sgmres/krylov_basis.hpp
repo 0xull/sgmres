@@ -18,5 +18,10 @@ namespace sgmres {
     // If A * b_j already lies in the span of that window, the space is invariant and the basis stops
     // short with fewer than d columns.
     KrylovBasis truncated_arnoldi(const SparseMatrix& a, const Vector& r, Index d, Index k);
+
+    // one step of the above, for callers that grow the basis themselves. Columns 0 to j - 1 of b and ab
+    // must be filled in. Builds b_j from A * b_{j-1} and fills in A * b_j, or returns false and leaves
+    // column j alone when the space has turned out to be invariant.
+    bool truncated_arnoldi_step(const SparseMatrix& a, Matrix& b, Matrix& ab, Index j, Index k);
     
 } // namespace sgmres
