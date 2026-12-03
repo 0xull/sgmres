@@ -50,4 +50,11 @@ double distortion(const SketchMatrix& s, const Matrix& v_basis) {
   return std::max(sigma(0) - 1.0, 1.0 - sigma(p - 1));
 }
 
+Matrix whiten(const SketchMatrix& s, const Matrix& b) {
+  const Index d = b.cols();
+  const Eigen::HouseholderQR<Matrix> qr(s * b);
+  const auto t = qr.matrixQR().topLeftCorner(d, d).triangularView<Eigen::Upper>();
+  return t.solve<Eigen::OnTheRight>(b);  // B T^{-1} by substitution, never forming T^{-1}
+}
+
 }  // namespace sgmres

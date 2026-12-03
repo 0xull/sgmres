@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "check.hpp"
+#include "sgmres/linalg.hpp"
 #include "sgmres/problems.hpp"
 
 namespace {
@@ -66,6 +67,36 @@ void embeds_a_subspace() {
   CHECK(eps < 0.9);
 }
 
+// Section 2.3 on the raw Krylov basis r, A r, A^2 r, ..., which is badly conditioned. with
+// S B = U T, kappa_2(T) is within a factor (1 + eps) / (1 - eps) of kappa_2(B) either way, which
+// is why line 10 can watch the small T instead of the tall A B. And B T^{-1} is well conditioned
+// whatever B was.
+void whitening() {
+  const sgmres::SparseMatrix a = sgmres::convection_diffusion_2d(30, 0.5, 1.0);
+  const sgmres::Index d = 8;
+  sgmres::Matrix b(a.rows(), d);
+  b.col(0) = sgmres::random_normal(a.rows(), 8).normalized();
+  for (sgmres::Index j = 1; j < d; ++j) {
+    b.col(j) = a * b.col(j - 1);
+    b.col(j).normalize();
+  }
+
+  const sgmres::SketchMatrix s =
+      sgmres::sparse_map(sgmres::sketch_rows(d), a.rows(), sgmres::sketch_nonzeros(d), 11);
+  const double eps = sgmres::distortion(s, b);
+  const double factor = (1 + eps) / (1 - eps);
+
+  const Eigen::HouseholderQR<sgmres::Matrix> qr(s * b);
+  const double kappa_t =
+      sgmres::condition_number(qr.matrixQR().topLeftCorner(d, d).triangularView<Eigen::Upper>());
+  const double kappa_b = sgmres::condition_number(b);
+  CHECK(kappa_b > 1e4);
+  CHECK(kappa_b <= factor * kappa_t);
+  CHECK(kappa_t <= factor * kappa_b);
+
+  CHECK(sgmres::condition_number(sgmres::whiten(s, b)) <= factor);
+}
+
 }  // namespace
 
 int main() {
@@ -74,5 +105,6 @@ int main() {
   seeds();
   preserves_length_on_average();
   embeds_a_subspace();
+  whitening();
   return sgmres::test::finish();
 }

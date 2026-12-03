@@ -24,4 +24,10 @@ SketchMatrix sparse_map(Index s, Index n, Index zeta, std::uint64_t seed);
 // exact, but O(n p^2), so it is for checking the theory rather than for the solver.
 double distortion(const SketchMatrix& s, const Matrix& v_basis);
 
+// Whitening (Section 2.3). With S B = U T, the columns of B T^{-1} span the same space as B and
+// kappa_2(B T^{-1}) <= (1 + eps) / (1 - eps), however badly conditioned B is, as long as it has
+// full column rank. it costs O(n d^2), and Section 5.3 notes the basis soon degrades again
+// afterwards, so the solver restarts instead.
+Matrix whiten(const SketchMatrix& s, const Matrix& b);
+
 }  // namespace sgmres
