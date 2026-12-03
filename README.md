@@ -6,7 +6,8 @@ Algorithms for Linear Systems and Eigenvalue Problems*, SIAM J. Matrix Anal. App
 
 I presented the linear-systems half of the paper to friends. The [slides](https://docs.google.com/presentation/d/1kwKwuFp0f44CgoTUpiEOIHIjKhg2pvIi2IuPbbTLwPc/edit?usp=sharing) and the [recording](https://drive.google.com/file/d/1xj4FvTcFOlwTL1ZIN6z47QcOCVCvMbPj/view?usp=sharing) are both public.
 
-So far this has the build, the test matrices, a matvec timer and the restarted GMRES baseline. sGMRES comes next.
+So far this has the test matrices, a restarted GMRES baseline and sGMRES itself, with small tools
+to run and compare them. Benchmarks come next.
 
 ## Build
 
@@ -37,11 +38,13 @@ ctest --test-dir build --output-on-failure
 problems `size` is the grid side, so `300` gives n = 90,000.
 
 ```sh
-./build/solve convdiff 100 --shift 1 --restart 30
+./build/solve laplacian 200
+./build/solve laplacian 200 --method sgmres
 ```
 
-`solve <problem> <size> [options]` runs restarted GMRES with a random right-hand side and reports
-iterations, the final relative residual and the time. Run it with no argument to see the options.
+`solve <problem> <size> [options]` runs restarted GMRES, or sGMRES with `--method sgmres`, on a
+random right-hand side and reports iterations, the final relative residual and the time. Run it
+with no arguments to see the options.
 
 ```sh
 ./build/basis convdiff 200
