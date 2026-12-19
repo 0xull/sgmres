@@ -15,18 +15,19 @@ KrylovBasis truncated_arnoldi(const SparseMatrix& a, const Vector& r, Index d, I
   basis.ab.col(0) = a * basis.b.col(0);
 
   for (Index j = 1; j < d; ++j) {
-    if (!truncated_arnoldi_step(a, basis.b, basis.ab, j, k)) {
+    if (!truncated_arnoldi_step(basis.b, basis.ab.col(j - 1), j, k)) {
       basis.b.conservativeResize(n, j);
       basis.ab.conservativeResize(n, j);
       break;
     }
+    basis.ab.col(j) = a * basis.b.col(j);
   }
   return basis;
 }
 
-bool truncated_arnoldi_step(const SparseMatrix& a, Matrix& b, Matrix& ab, Index j, Index k) {
-  assert(j > 0 && k > 0 && b.cols() > j && ab.cols() > j);
-  Vector w = ab.col(j - 1);
+bool truncated_arnoldi_step(Matrix& b, const Eigen::Ref<const Vector>& m, Index j, Index k) {
+  assert(j > 0 && k > 0 && b.cols() > j);
+  Vector w = m;
   const double scale = w.norm();
 
   // the last k columns are orthonormal among themselves, so one Gram-Schmidt sweep removes them.
@@ -42,7 +43,6 @@ bool truncated_arnoldi_step(const SparseMatrix& a, Matrix& b, Matrix& ab, Index 
   if (norm <= 10 * std::numeric_limits<double>::epsilon() * scale) return false;
 
   b.col(j) = w / norm;
-  ab.col(j) = a * b.col(j);
   return true;
 }
 

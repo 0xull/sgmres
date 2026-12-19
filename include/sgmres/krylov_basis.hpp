@@ -19,9 +19,10 @@ namespace sgmres {
     // short with fewer than d columns.
     KrylovBasis truncated_arnoldi(const SparseMatrix& a, const Vector& r, Index d, Index k);
 
-    // one step of the above, for callers that grow the basis themselves. Columns 0 to j - 1 of b and ab
-    // must be filled in. Builds b_j from A * b_{j-1} and fills in A * b_j, or returns false and leaves
-    // column j alone when the space has turned out to be invariant.
-    bool truncated_arnoldi_step(const SparseMatrix& a, Matrix& b, Matrix& ab, Index j, Index k);
+    // one step of the above, for callers that grow the basis themselves. given m = A * b_{j-1}, with
+    // columns 0 to j - 1 of b filled in, sets b_j to m orthogonalized against the k columns before it.
+    // returns false and leaves column j alone when the space has turned out to be invariant. forming
+    // A * b_j is left to the caller, which may not need to keep it.
+    bool truncated_arnoldi_step(Matrix& b, const Eigen::Ref<const Vector>& m, Index j, Index k);
     
 } // namespace sgmres

@@ -27,7 +27,7 @@ SolveResult sgmres(const SparseMatrix& a, const Vector& f, const Vector& x0,
   const double target = options.tol * f_norm;
 
   Matrix b(n, d);
-  Matrix ab(n, d);
+  Vector m(n);  // A * b_j for the newest column only, the older ones are never needed again
   // C = S A B, brought to upper triangular form by one Householder reflection per column as the
   // columns arrive, much as GMRES rotates H. T sits on and above the diagonal, the reflections
   // below it. g = S r gets the same reflections.
@@ -40,11 +40,10 @@ SolveResult sgmres(const SparseMatrix& a, const Vector& f, const Vector& x0,
   double r_norm = r.norm();
 
   while (r_norm > target && result.cycles < options.max_cycles) {
-    // Lines 2 to 4.
+    // lines 2 and 3.
     const SketchMatrix sketch = sparse_map(s, n, zeta, options.seed + result.cycles);
     g = sketch * r;
     b.col(0) = r / r_norm;
-    ab.col(0) = a * b.col(0);
 
     // ||T||_F^2 and ||T^{-1}||_F^2. ||T||_F ||T^{-1}||_F bounds kappa_2(T) from above and costs
     // O(j^2) per column to keep current, where an SVD would cost O(j^3).
@@ -53,12 +52,13 @@ SolveResult sgmres(const SparseMatrix& a, const Vector& f, const Vector& x0,
     Index cols = 0;  // columns of B the cycle keeps
 
     for (Index j = 0; j < d; ++j) {
-      // lines 5 to 9 for one column: extend B, sketch the new column of A B, and fold it into the
-      // factorization with the reflections so far plus one new one.
-      if (j > 0 && !truncated_arnoldi_step(a, b, ab, j, options.truncation)) break;
+      // lines 4 to 9 for one column: extend B, form the new column of A B and sketch it, then fold
+      // it into the factorization with the reflections so far plus one new one.
+      if (j > 0 && !truncated_arnoldi_step(b, m, j, options.truncation)) break;
+      m.noalias() = a * b.col(j);
       ++result.iterations;
 
-      c.col(j) = sketch * ab.col(j);
+      c.col(j) = sketch * m;
       for (Index i = 0; i < j; ++i) {
         c.col(j).tail(s - i).applyHouseholderOnTheLeft(c.col(i).tail(s - i - 1), tau(i), &work);
       }

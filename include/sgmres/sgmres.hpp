@@ -21,6 +21,9 @@ struct SgmresOptions {
 // grows, which gives the residual estimate after every step. a cycle ends when the estimate meets
 // tol, when B reaches max_basis, or when the triangular factor passes max_condition. in that last
 // case the new column is dropped, and the next cycle starts from the solution built so far.
+//
+// only B is stored at full length, so the memory is about that of GMRES(max_basis) plus the
+// sketch, which holds zeta * n nonzeros.
 SolveResult sgmres(const SparseMatrix& a, const Vector& f, const Vector& x0,
                    const SgmresOptions& options = {});
 
