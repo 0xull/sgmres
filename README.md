@@ -68,7 +68,7 @@ python3 scripts/plot.py results/laplacian-300 docs/laplacian-300.png
 python3 scripts/plot.py results/convdiff-300 docs/convdiff-300.png
 ```
 
-Iterations are products with A. Times are wall clock on one core of 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz. The plotted
+Iterations are products with A. Times are wall clock on one core of an Intel Core i7-1185G7. The plotted
 residuals are each method's running estimate, which for sGMRES is the sketched one from line 13 of
 Algorithm 1.1 and runs a little low.
 
