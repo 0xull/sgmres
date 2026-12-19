@@ -1,4 +1,4 @@
-// compares how fast three bases of the same Krylov space lose conditioning as d grows: the raw
+// Compares how fast three bases of the same Krylov space lose conditioning as d grows: the raw
 // powers r, A r, A^2 r, ..., truncated Arnoldi, and full Arnoldi.
 
 #include <cstdio>

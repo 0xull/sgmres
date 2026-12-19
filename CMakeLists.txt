@@ -50,6 +50,9 @@ target_link_libraries(solve PRIVATE sgmres sgmres_options)
 add_executable(basis apps/basis.cpp)
 target_link_libraries(basis PRIVATE sgmres sgmres_options)
 
+add_executable(bench apps/bench.cpp)
+target_link_libraries(bench PRIVATE sgmres sgmres_options)
+
 include(CTest)
 if(BUILD_TESTING)
   function(sgmres_test name)
