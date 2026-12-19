@@ -3,8 +3,10 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <limits>
 #include <numeric>
 #include <random>
+#include <utility>
 #include <vector>
 
 namespace sgmres {
@@ -17,7 +19,9 @@ Index sketch_nonzeros(Index d) {
 }
 
 SketchMatrix sparse_map(Index s, Index n, Index zeta, std::uint64_t seed) {
+  using StorageIndex = SketchMatrix::StorageIndex;
   assert(s > 0 && zeta > 0 && zeta <= s);
+  assert(zeta * n <= std::numeric_limits<StorageIndex>::max());
   std::mt19937_64 rng(seed);
   std::bernoulli_distribution positive;
   const double value = 1.0 / std::sqrt(static_cast<double>(zeta));
@@ -27,18 +31,31 @@ SketchMatrix sparse_map(Index s, Index n, Index zeta, std::uint64_t seed) {
   std::vector<Index> rows(static_cast<std::size_t>(s));
   std::iota(rows.begin(), rows.end(), Index{0});
 
-  std::vector<Eigen::Triplet<double>> entries;
-  entries.reserve(static_cast<std::size_t>(zeta * n));
+  // every column holds exactly zeta entries, so the compressed arrays are filled in directly. going
+  // through triplets took more than twice as long, most of it spent sorting them.
+  SketchMatrix map(s, n);
+  map.resizeNonZeros(zeta * n);
+  StorageIndex* outer = map.outerIndexPtr();
+  StorageIndex* inner = map.innerIndexPtr();
+  double* values = map.valuePtr();
+
+  std::vector<std::pair<Index, double>> column(static_cast<std::size_t>(zeta));
   for (Index col = 0; col < n; ++col) {
     for (Index t = 0; t < zeta; ++t) {
       std::uniform_int_distribution<Index> pick(t, s - 1);
       std::swap(rows[t], rows[pick(rng)]);
-      entries.emplace_back(rows[t], col, positive(rng) ? value : -value);
+      column[t] = {rows[t], positive(rng) ? value : -value};
+    }
+    std::sort(column.begin(), column.end());  // Eigen keeps the rows of a column in order
+
+    const Index start = col * zeta;
+    outer[col] = static_cast<StorageIndex>(start);
+    for (Index t = 0; t < zeta; ++t) {
+      inner[start + t] = static_cast<StorageIndex>(column[t].first);
+      values[start + t] = column[t].second;
     }
   }
-
-  SketchMatrix map(s, n);
-  map.setFromTriplets(entries.begin(), entries.end());
+  outer[n] = static_cast<StorageIndex>(zeta * n);
   return map;
 }
 
