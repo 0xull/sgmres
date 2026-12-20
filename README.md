@@ -4,7 +4,7 @@ A C++ implementation of sketched GMRES from Nakatsukasa and Tropp, *Fast and Acc
 Algorithms for Linear Systems and Eigenvalue Problems*, SIAM J. Matrix Anal. Appl. 45(2), 2024
 ([arXiv:2111.00113](https://arxiv.org/abs/2111.00113)).
 
-I presented the linear-systems half of the paper to friends. The [slides](https://docs.google.com/presentation/d/1kwKwuFp0f44CgoTUpiEOIHIjKhg2pvIi2IuPbbTLwPc/edit?usp=sharing) and the [recording](https://drive.google.com/file/d/1xj4FvTcFOlwTL1ZIN6z47QcOCVCvMbPj/view?usp=sharing) are both public.
+I presented the linear-systems half of the paper to friends. The [slides](https://docs.google.com/presentation/d/1kwKwuFp0f44CgoTUpiEOIHIjKhg2pvIi2IuPbbTLwPc/edit?usp=sharing) and the [recording](https://drive.google.com/file/d/1xj4FvTcFOlwTL1ZIN6z47QcOCVCvMbPj/view?usp=sharing) are both public. Read the supporting blog post [here](https://www.ikehakinyemi.net/blog/sketched-gmres-in-cpp).
 
 It has the test matrices, a restarted GMRES baseline, sGMRES itself and a benchmark that compares
 them, with the results below.
